@@ -1,0 +1,43 @@
+<header>
+  <a href="/" id="title">Pablo Garcia</a>
+  <nav>
+    <a href="/projects">Projects</a>
+    <a href="/about">About</a>
+    <a href="/resume">Resume</a>
+  </nav>
+</header>
+
+<style>
+  header{
+    width: calc(100% - 3rem);
+    max-width: var(--max-width);
+    margin: 1.5rem auto 0;
+    padding: 1.25rem 2rem;
+    background: var(--color-nav-background);
+    border-radius: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header > a{
+    color: var(--color-nav-accent);
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  nav{
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    color: var(--color-nav-text);
+    transition: color 0.2s ease;
+    font-size: 1rem;
+  }
+
+  nav a:hover {
+    color: var(--color-nav-accent);
+  }
+</style>
