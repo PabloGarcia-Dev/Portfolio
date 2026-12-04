@@ -3,7 +3,11 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const projects = defineCollection({
-  loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
+  loader: glob({
+    base: "./src/content/projects",
+    pattern: "**/*.md",
+    generateId: ({ entry }) => entry.split("/")[0],
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
