@@ -1,13 +1,32 @@
+---
+import ThemeToggle from "./ThemeToggle.tsx";
+---
+
 <header>
   <a href="/" id="title">Pablo Garcia</a>
   <nav>
     <a href="/projects">Projects</a>
     <a href="/about">About</a>
     <a href="/resume">Resume</a>
+    <ThemeToggle client:load />
   </nav>
 </header>
 
 <style>
+  :global(.theme-toggle) {
+    background: none;
+    border: none;
+    color: var(--color-nav-text);
+    cursor: pointer;
+    display: flex;
+    padding: 0.25rem;
+    transition: color 0.2s ease;
+  }
+
+  :global(.theme-toggle:hover) {
+    color: var(--color-nav-accent);
+  }
+  
   header{
     width: calc(100% - 3rem);
     max-width: var(--max-width);
@@ -29,6 +48,7 @@
   nav{
     display: flex;
     gap: 1.5rem;
+    align-items: center;
   }
 
   nav a {

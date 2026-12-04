@@ -26,6 +26,7 @@
   --color-accent-strong: #a8b0f5;
   --color-hero-background: transparent;
   --color-photo-frame: #cbd1ff;
+  --color-hero-background: #35374a;
 }
 
 *,
@@ -33,6 +34,12 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
+}
+
+/*Slows down switching animations*/
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
 }
 
 body{

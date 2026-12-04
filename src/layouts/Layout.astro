@@ -21,6 +21,17 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Pablo Garcia</title>
     <ClientRouter />
+
+    <script is:inline>
+      function applyTheme(){
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme ?? (prefersDark ? "dark" : "light");
+      }
+
+      applyTheme();
+      document.addEventListener("astro:after-swap", applyTheme);
+    </script>
   </head>
   <body>
     <Header />

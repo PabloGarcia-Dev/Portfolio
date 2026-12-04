@@ -1,0 +1,29 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const projects = defineCollection({
+  loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      role: z.string(),
+      stack: z.array(z.string()),
+      cover: image(),
+      coverCaption: z.string().optional(),
+      liveUrl: z.string().url().optional(),
+      featured: z.boolean().default(false),
+      order: z.number(),
+      gallery: z
+      .array(
+        z.object({
+          src: image(),
+          caption: z.string().optional(),
+        })
+      )
+      .default([]),
+    }),
+});
+
+export const collections = { projects };

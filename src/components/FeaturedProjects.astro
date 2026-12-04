@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import ProjectGrid from "./ProjectGrid.astro";
+
+const featuredProjects = (
+  await getCollection("projects", (project) => project.data.featured)
+).sort((first, second) => first.data.order - second.data.order);
+---
+
+<section class="featured-projects">
+  <h2>Selected work</h2>
+
+  <ProjectGrid projects={featuredProjects} />
+
+  <a href="/projects" class="view-all">View all projects →</a>
+</section>
+
+<style>
+  .featured-projects {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .view-all {
+    display: inline-block;
+    margin-top: 2rem;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+  }
+
+  .view-all:hover {
+    transform: translateX(4px);
+  }
+</style>
