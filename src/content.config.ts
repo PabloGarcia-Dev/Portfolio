@@ -17,6 +17,7 @@ const projects = defineCollection({
       cover: image(),
       coverCaption: z.string().optional(),
       liveUrl: z.string().url().optional(),
+      repoUrl: z.url().optional(),
       featured: z.boolean().default(false),
       order: z.number(),
       gallery: z

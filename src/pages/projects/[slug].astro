@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, role, stack, cover, coverCaption, liveUrl } = project.data;
+const { title, summary, role, stack, cover, coverCaption, liveUrl, repoUrl } = project.data;
 const { Content } = await render(project);
 const { gallery } = project.data;
 
@@ -53,11 +53,18 @@ const carouselSlides = await Promise.all(
         </div>
       </dl>
 
-      {liveUrl && (
-        <a href={liveUrl} class="live-link" target="_blank" rel="noopener">
-          Visit live site ↗
-        </a>
-      )}
+      <div class="project-links">
+        {liveUrl && (
+          <a href={liveUrl} class="live-link" target="_blank" rel="noopener">
+            Visit live site ↗
+          </a>
+        )}
+        {repoUrl && (
+          <a href={repoUrl} class="repo-link" target="_blank" rel="noopener">
+            View code ↗
+          </a>
+        )}
+      </div>
     </header>
 
     <div class="hero-media" transition:name={`cover-${project.id}`}>
@@ -121,11 +128,25 @@ const carouselSlides = await Promise.all(
 
   .live-link {
     display: inline-block;
-    margin-top: 1.5rem;
+    margin-top: 0;
     padding: 0.6rem 1.25rem;
     border-radius: 999px;
     background: var(--color-accent);
     color: var(--color-background);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .repo-link {
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
   }
 
   /* Markdown content */
@@ -171,5 +192,10 @@ const carouselSlides = await Promise.all(
     font-size: 0.95rem;
     color: var(--color-text-muted);
     margin-top: 0.75rem;
+  }
+  .hero-media {
+    width: min(1100px, calc(100vw - 3rem));
+    margin-left: 50%;
+    translate: -50% 0;
   }
 </style>
