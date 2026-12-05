@@ -14,6 +14,4 @@ photos:
     caption: An afternoon at Lake Eola
 ---
 
-I'm usually still building something, just with Lego bricks instead of code. My shelf has skylines from New York to Singapore, with a few space builds that keep my love for it close to home.
-
-I've also loved comic books and superheroes for as long as I can remember. Spider-Man and Moon Knight are my favorites, and you'll find me in the theater for every big release. The rest of the time I'm playing guitar with friends, or at the table for board game night, which is how LogBoard started.
+I'm usually still building something, just with Lego bricks instead of code. My shelf has skylines from New York to Singapore, with a few space builds that keep my love for it close to home. I've also loved comic books and fiction for as long as I can remember so you'll probably find me in the theater for eye-catching releases. The rest of the time I'm playing guitar with friends, or at the table for board game night, which is how LogBoard started.
