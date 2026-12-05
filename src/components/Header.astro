@@ -1,15 +1,24 @@
 ---
 import ThemeToggle from "./ThemeToggle.tsx";
+import MobileMenu from "./MobileMenu.tsx";
+
+const navigationLinks = [
+  { href: "/#about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/resume", label: "Resume" },
+];
 ---
 
 <header>
   <a href="/" id="title">Pablo Garcia</a>
-  <nav>
-    <a href="/projects">Projects</a>
-    <a href="/about">About</a>
-    <a href="/resume">Resume</a>
+
+  <div class="header-actions">
+    <nav class="desktop-nav">
+      {navigationLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
     <ThemeToggle client:load />
-  </nav>
+    <MobileMenu client:load links={navigationLinks} />
+  </div>
 </header>
 
 <style>
@@ -37,12 +46,24 @@ import ThemeToggle from "./ThemeToggle.tsx";
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
   }
 
   header > a{
     color: var(--color-nav-accent);
     font-weight: 600;
     font-size: 1.5rem;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: 1.5rem;
   }
 
   nav{
@@ -59,5 +80,15 @@ import ThemeToggle from "./ThemeToggle.tsx";
 
   nav a:hover {
     color: var(--color-nav-accent);
+  }
+
+  @media (max-width: 640px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .header-actions {
+      gap: 0.75rem;
+    }
   }
 </style>
