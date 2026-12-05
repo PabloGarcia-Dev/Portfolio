@@ -1,4 +1,13 @@
-<svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+---
+interface Props {
+  flip?: boolean;
+}
+
+const { flip = false } = Astro.props;
+---
+
+
+<svg class:list={["wave", { flipped: flip }]} viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
   <path class="wave-layer wave-back" d="M0,30 C480,10 960,80 1440,130 L1440,160 L0,160 Z" />
   <path class="wave-layer wave-middle" d="M0,55 C480,40 960,100 1440,140 L1440,160 L0,160 Z" />
   <path class="wave-layer wave-front" d="M0,80 C480,70 960,120 1440,150 L1440,160 L0,160 Z" />
@@ -25,6 +34,10 @@
   .wave-back   { opacity: 0.3; animation-duration: 7s; }
   .wave-middle { opacity: 0.55; animation-duration: 5s; }
   .wave-front  { opacity: 1;   animation-duration: 6s; }
+
+  .wave.flipped {
+    transform: scaleY(-1);
+  }
 
   @keyframes wave-breathe {
     from { transform: scaleY(1); }

@@ -29,6 +29,7 @@ export default function ImageCarousel({ slides, aspectRatio = "16 / 10", imageFi
   const [[currentIndex, direction], setSlideState] = useState([0, 0]);
   const currentSlide = slides[currentIndex];
   const hasMultipleSlides = slides.length > 1;
+  const slideFit = currentSlide.fit ?? imageFit;
 
   function goToSlide(requestedIndex: number) {
     const wrappedIndex = (requestedIndex + slides.length) % slides.length;
@@ -76,12 +77,9 @@ export default function ImageCarousel({ slides, aspectRatio = "16 / 10", imageFi
           )}
 
           {currentSlide.type === "image" && (
-            <motion.img
+            <motion.div
               key={currentIndex}
-              src={currentSlide.src}
-              alt={currentSlide.alt}
-              className="carousel-image"
-              data-fit={currentSlide.fit ?? imageFit}
+              className="carousel-image carousel-slide"
               {...slideMotionProps}
               drag={hasMultipleSlides ? "x" : false}
               dragConstraints={{ left: 0, right: 0 }}
@@ -90,8 +88,18 @@ export default function ImageCarousel({ slides, aspectRatio = "16 / 10", imageFi
                 if (dragInfo.offset.x < -swipeThreshold) goToSlide(currentIndex + 1);
                 else if (dragInfo.offset.x > swipeThreshold) goToSlide(currentIndex - 1);
               }}
-              draggable={false}
-            />
+            >
+              {slideFit === "contain" && (
+                <img src={currentSlide.src} alt="" aria-hidden="true" className="carousel-backdrop" draggable={false} />
+              )}
+              <img
+                src={currentSlide.src}
+                alt={currentSlide.alt}
+                className="carousel-photo"
+                data-fit={slideFit}
+                draggable={false}
+              />
+            </motion.div>
           )}
 
         {hasMultipleSlides && (

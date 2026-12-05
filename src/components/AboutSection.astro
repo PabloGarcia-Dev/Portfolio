@@ -46,6 +46,10 @@ const slides = await Promise.all(
     grid-template-columns: 1fr 1.2fr;
     gap: 3.5rem;
     align-items: center;
+    padding: 2.5rem;
+    background: var(--color-background);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   }
 
   .about-section.reversed {
@@ -75,6 +79,7 @@ const slides = await Promise.all(
     .about-section.reversed {
       grid-template-columns: 1fr;
       gap: 1.5rem;
+      padding: 1.5rem;
     }
 
     .about-section.reversed .about-media {

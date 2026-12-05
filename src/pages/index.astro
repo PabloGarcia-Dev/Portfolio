@@ -3,10 +3,21 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import FeaturedProjects from "../components/FeaturedProjects.astro";
 import AboutMe from "../components/AboutMe.astro";
+import Wave from "../components/Waves.astro";
 ---
 
 <Layout title="Home">
-	<Hero />
-	<FeaturedProjects/>
-	<AboutMe />
+  <Hero />
+  <FeaturedProjects />
+  <section class="about-band">
+    <Wave flip />
+    <AboutMe />
+    <Wave />
+  </section>
 </Layout>
+
+<style>
+  .about-band {
+    background: var(--color-hero-background);
+  }
+</style>
