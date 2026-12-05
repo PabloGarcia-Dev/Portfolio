@@ -11,7 +11,7 @@ gallery:
     caption: Demo video from the Bloom Knights Hackathon
 liveUrl: https://thefateapp.netlify.app
 featured: false
-order: 6
+order: 8
 ---
 
 ## The idea

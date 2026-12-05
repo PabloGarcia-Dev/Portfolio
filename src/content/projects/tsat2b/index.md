@@ -24,7 +24,7 @@ gallery:
   - src: ./tsat2b-bench-test.jpg
     caption: Bench test, with the Pi Zero camera streaming to the ground station over OpenHD
 featured: false
-order: 8
+order: 5
 ---
 
 ## The mission

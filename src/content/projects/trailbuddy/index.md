@@ -17,7 +17,7 @@ gallery:
     caption: Team Hackattack at Knight Hacks IX
 repoUrl: https://github.com/olsars/trailbuddy
 featured: false
-order: 5
+order: 7
 ---
 
 ## The idea

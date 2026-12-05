@@ -12,7 +12,7 @@ gallery:
     caption: Player stat, player game select, and scoring screens
 repoUrl: https://github.com/PabloGarcia-Dev/LogBoard
 featured: false
-order: 7
+order: 6
 ---
 
 ## The idea
