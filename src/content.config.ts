@@ -20,6 +20,7 @@ const projects = defineCollection({
       repoUrl: z.url().optional(),
       featured: z.boolean().default(false),
       order: z.number(),
+      team: z.array(z.string()).optional(),
       gallery: z
       .array(
         z.union([
@@ -30,6 +31,10 @@ const projects = defineCollection({
           z.object({
             video: z.string(),
             poster: image().optional(),
+            caption: z.string().optional(),
+          }),
+          z.object({
+            embed: z.url(),
             caption: z.string().optional(),
           }),
         ])

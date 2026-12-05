@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, role, stack, cover, coverCaption, liveUrl, repoUrl } = project.data;
+const { title, summary, role, stack, cover, coverCaption, liveUrl, repoUrl, team } = project.data;
 const { Content } = await render(project);
 const { gallery } = project.data;
 
@@ -27,6 +27,9 @@ const carouselSlides = await Promise.all(
     const caption = slide.caption ?? "";
     const alt = caption || `${title} media`;
 
+    if ("embed" in slide) {
+      return { type: "embed" as const, src: slide.embed, alt, caption };
+    }
     if ("video" in slide) {
       const optimizedPoster = slide.poster
         ? await getImage({ src: slide.poster, width: 1600, quality: 85 })
@@ -57,6 +60,12 @@ const carouselSlides = await Promise.all(
           <dt>Stack</dt>
           <dd>{stack.join(", ")}</dd>
         </div>
+        {team && (
+          <div>
+            <dt>Team members</dt>
+            <dd>{team.join(", ")}</dd>
+          </div>
+        )}
       </dl>
 
       <div class="project-links">
@@ -114,10 +123,10 @@ const carouselSlides = await Promise.all(
     margin-top: 0.75rem;
   }
 
-  .details {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2rem;
+ .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
     margin-top: 1.5rem;
   }
 

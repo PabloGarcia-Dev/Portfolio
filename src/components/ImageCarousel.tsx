@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import "../styles/carousel.css";
 
 interface Slide {
-  type: "image" | "video";
+  type: "image" | "video" | "embed";
   src: string;
   alt: string;
   caption: string;
@@ -33,40 +33,52 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
     setSlideState([wrappedIndex, nextDirection]);
   }
 
+  const slideMotionProps = {
+    custom: direction,
+    variants: slideVariants,
+    initial: "enter",
+    animate: "center",
+    exit: "exit",
+    transition: { duration: 0.4, ease: "easeOut" },
+  } as const;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="carousel">
         <div className="carousel-viewport">
-          <AnimatePresence initial={false} custom={direction}>
-            {currentSlide.type === "video" ? (
-              <motion.video
-                key={currentIndex}
+          {currentSlide.type === "embed" && (
+            <motion.div key={currentIndex} className="carousel-image carousel-embed" {...slideMotionProps}>
+              <iframe
                 src={currentSlide.src}
-                poster={currentSlide.poster}
-                aria-label={currentSlide.alt}
-                className="carousel-image"
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                controls
-                playsInline
-                preload="metadata"
+                title={currentSlide.alt}
+                allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+                allowFullScreen
+                loading="lazy"
               />
-            ) : (
+            </motion.div>
+          )}
+
+          {currentSlide.type === "video" && (
+            <motion.video
+              key={currentIndex}
+              src={currentSlide.src}
+              poster={currentSlide.poster}
+              aria-label={currentSlide.alt}
+              className="carousel-image"
+              {...slideMotionProps}
+              controls
+              playsInline
+              preload="metadata"
+            />
+          )}
+
+          {currentSlide.type === "image" && (
             <motion.img
               key={currentIndex}
               src={currentSlide.src}
               alt={currentSlide.alt}
               className="carousel-image"
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              {...slideMotionProps}
               drag={hasMultipleSlides ? "x" : false}
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.5}
@@ -76,8 +88,7 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
               }}
               draggable={false}
             />
-           )}
-          </AnimatePresence>
+          )}
 
         {hasMultipleSlides && (
             <>
