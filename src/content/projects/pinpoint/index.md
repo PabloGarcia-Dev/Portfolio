@@ -1,7 +1,7 @@
 ---
 title: PinPoint
 summary: A mobile app that helps university students plan group events, with scheduling, a campus map pin, and shared photos in one place
-type: coursework
+type: university
 team: ["Andres Palau", "Quyen Le", "Zachary Stieben"]
 role: UX research, interviews, and design
 stack: ["Figma", "Usability testing", "UX research"]

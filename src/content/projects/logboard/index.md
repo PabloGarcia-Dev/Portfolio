@@ -1,7 +1,7 @@
 ---
 title: LogBoard
 summary: An Android app for keeping score in board and card games
-type: coursework
+type: university
 team: ["Zachary Mubaied"]
 role: Lead Android developer (CEN 4360 team project)
 stack: ["Android", "Java", "Room", "SQLite"] 

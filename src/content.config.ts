@@ -12,7 +12,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
-      type: z.enum(["client", "hackathon", "personal", "coursework", "club"]),
+      type: z.enum(["client", "hackathon", "personal", "university", "club"]),
       status: z.enum(["completed", "in-progress"]).default("completed"),
       role: z.string(),
       stack: z.array(z.string()),
