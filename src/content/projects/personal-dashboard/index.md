@@ -8,12 +8,12 @@ coverCaption: Clock, UCF shuttle times, laundry status, and a 7-day forecast at 
 gallery:
   - src: ./dashboard-wall.jpg
     caption: Mounted in the living room, with the washer running in real time
+  - src: ./system-page.jpg
+    caption: System and network ad-blocker stats page
   - src: ./esp32-build.jpg
     caption: The ESP32 and vibration sensor before installation
   - src: ./sensor-installed.jpg
     caption: The sensor node installed behind the washer and dryer
-  - src: ./system-page.jpg
-    caption: System and network ad-blocker stats page
 repoUrl: https://github.com/PabloGarcia-Dev/Personal_Weather_Dashboard
 featured: true
 order: 3

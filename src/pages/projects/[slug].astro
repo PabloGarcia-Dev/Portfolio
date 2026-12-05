@@ -24,12 +24,18 @@ const carouselImages = [
 
 const carouselSlides = await Promise.all(
   carouselImages.map(async (slide) => {
+    const caption = slide.caption ?? "";
+    const alt = caption || `${title} media`;
+
+    if ("video" in slide) {
+      const optimizedPoster = slide.poster
+        ? await getImage({ src: slide.poster, width: 1600, quality: 85 })
+        : undefined;
+      return { type: "video" as const, src: slide.video, poster: optimizedPoster?.src, alt, caption };
+    }
+
     const optimizedImage = await getImage({ src: slide.src, width: 1600, quality: 85 });
-    return {
-      src: optimizedImage.src,
-      alt: slide.caption || `${title} website`,
-      caption: slide.caption ?? "",
-    };
+    return { type: "image" as const, src: optimizedImage.src, alt, caption };
   })
 );
 ---

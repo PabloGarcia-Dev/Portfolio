@@ -22,10 +22,17 @@ const projects = defineCollection({
       order: z.number(),
       gallery: z
       .array(
-        z.object({
-          src: image(),
-          caption: z.string().optional(),
-        })
+        z.union([
+          z.object({
+            src: image(),
+            caption: z.string().optional(),
+          }),
+          z.object({
+            video: z.string(),
+            poster: image().optional(),
+            caption: z.string().optional(),
+          }),
+        ])
       )
       .default([]),
     }),

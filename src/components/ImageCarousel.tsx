@@ -3,9 +3,11 @@ import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import "../styles/carousel.css";
 
 interface Slide {
+  type: "image" | "video";
   src: string;
   alt: string;
   caption: string;
+  poster?: string;
 }
 
 interface ImageCarouselProps {
@@ -36,6 +38,24 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
       <div className="carousel">
         <div className="carousel-viewport">
           <AnimatePresence initial={false} custom={direction}>
+            {currentSlide.type === "video" ? (
+              <motion.video
+                key={currentIndex}
+                src={currentSlide.src}
+                poster={currentSlide.poster}
+                aria-label={currentSlide.alt}
+                className="carousel-image"
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                controls
+                playsInline
+                preload="metadata"
+              />
+            ) : (
             <motion.img
               key={currentIndex}
               src={currentSlide.src}
@@ -56,6 +76,7 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
               }}
               draggable={false}
             />
+           )}
           </AnimatePresence>
 
         {hasMultipleSlides && (

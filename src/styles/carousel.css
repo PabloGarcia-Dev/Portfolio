@@ -19,6 +19,11 @@
   cursor: grab;
 }
 
+video.carousel-image {
+  object-fit: contain;
+  background: #000;
+}
+
 .carousel-image:active {
   cursor: grabbing;
 }
