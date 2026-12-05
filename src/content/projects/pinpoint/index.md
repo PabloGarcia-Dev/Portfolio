@@ -14,6 +14,9 @@ gallery:
     caption: Event details, announcements, and saved drafts
   - src: ./pinpoint-after-the-event.png
     caption: Past events and the shared photo album
+  - embed: https://www.youtube-nocookie.com/embed/Cba6-IHUqk8
+    caption: Demo video for PinPoint
+prototypeUrl: https://www.figma.com/proto/C8sS3n2Le8aH1GJqLdxBdF/PinPoint?node-id=520-5476&t=V6gsLiomJxgOnjWV-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1
 featured: false
 order: 4
 ---

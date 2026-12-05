@@ -10,6 +10,8 @@ coverCaption: Pick a game, choose your players, and start keeping score
 gallery:
   - src: ./logboard-players.png
     caption: The leaderboard, a player's stats, and the rules for each game
+  - embed: https://www.youtube-nocookie.com/embed/9u4DamXsdhk
+    caption: Demo video for LogBoard
 repoUrl: https://github.com/PabloGarcia-Dev/LogBoard
 featured: false
 order: 6

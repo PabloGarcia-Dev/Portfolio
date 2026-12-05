@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, role, stack, cover, coverCaption, liveUrl, repoUrl, team } = project.data;
+const { title, summary, role, stack, cover, coverCaption, liveUrl, repoUrl, prototypeUrl, team } = project.data;
 const { Content } = await render(project);
 const { gallery } = project.data;
 
@@ -81,6 +81,11 @@ const carouselSlides = await Promise.all(
         {repoUrl && (
           <a href={repoUrl} class="repo-link" target="_blank" rel="noopener">
             View code ↗
+          </a>
+        )}
+        {prototypeUrl && (
+          <a href={prototypeUrl} class="repo-link" target="_blank" rel="noopener">
+            Try the prototype ↗
           </a>
         )}
       </div>

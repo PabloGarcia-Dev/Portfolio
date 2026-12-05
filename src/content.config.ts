@@ -23,6 +23,7 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       order: z.number(),
       team: z.array(z.string()).optional(),
+      prototypeUrl: z.url().optional(),
       gallery: z
       .array(
         z.union([
