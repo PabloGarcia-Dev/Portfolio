@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import ProjectBadges from "./ProjectBadges.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -23,6 +24,9 @@ const hiddenTechnologyCount = stack.length - visibleTechnologies.length;
       class="cover"
       transition:name={`cover-${project.id}`}
     />
+    <div class="badge-position">
+      <ProjectBadges project={project} />
+    </div>
   </div>
   <div class="info">
     <h3>{title}</h3>
@@ -51,6 +55,13 @@ const hiddenTechnologyCount = stack.length - visibleTechnologies.length;
   .cover-wrapper {
     overflow: hidden;
     aspect-ratio: 16 / 10;
+    position: relative;
+  }
+
+  .badge-position {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
   }
 
   .cover {

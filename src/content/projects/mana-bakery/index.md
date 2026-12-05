@@ -1,6 +1,7 @@
 ---
 title: Mana Bakery
 summary: Product showcase and online ordering with delivery option for a Jacksonville home bakery
+type: client
 role: Design, development, and ongoing support
 stack: ["Stripe", "JavaScript", "Netlify", "OpenRouteService", "HTML", "CSS", "Resend"]
 cover: ./mana-bakery.png

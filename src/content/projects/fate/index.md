@@ -1,6 +1,7 @@
 ---
 title: F.A.T.E.
 summary: A pantry tracker that scans barcodes, flags food before it expires, and suggests recipes to use it up
+type: hackathon
 team: ["Samuel Olarte", "Xavian Martin", "CeasarMusk"]
 role: Frontend and deployment (4-person hackathon team)
 stack: ["JavaScript", "Open Food Facts API", "Gemini API", "ZXing", "Netlify", "HTML", "CSS"]

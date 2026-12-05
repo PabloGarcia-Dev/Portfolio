@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { projectTypeLabels } from "../data/projectLabels";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { type, status } = Astro.props.project.data;
+---
+
+<div class="badges">
+  <span class="badge" data-type={type}>{projectTypeLabels[type]}</span>
+  {status === "in-progress" && <span class="badge badge-progress">In progress</span>}
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    color: #424040;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  .badge[data-type="client"]     { background: #cbd1ff; }
+  .badge[data-type="hackathon"]  { background: #f7b9a1; }
+  .badge[data-type="personal"]   { background: #b5e4c6; }
+  .badge[data-type="university"] { background: #f6dc8a; }
+  .badge[data-type="club"]       { background: #a8d5ee; }
+
+  .badge-progress {
+    background: #424040;
+    color: #fef8f9;
+  }
+</style>

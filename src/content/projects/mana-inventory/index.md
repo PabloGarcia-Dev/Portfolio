@@ -1,6 +1,7 @@
 ---
 title: Mana Inventory
 summary: A private inventory and finance app built for the owners of Mana Bakery
+type: client
 role: Design, development, and ongoing support
 stack: ["Supabase", "JavaScript", "Netlify", "HTML", "CSS"]
 cover: ./mana-inventory-stock.png

@@ -1,6 +1,7 @@
 ---
 title: TrailBuddy
 summary: A Raspberry Pi virtual pet that joins you on walks and streams your route live with GPS
+type: hackathon
 team: ["Samuel Olarte", "Xavian Martin", "Laeh Pimentel"]
 role: Hardware and device software
 stack: ["Raspberry Pi 5", "Python", "GPIO", "GPS", "Pillow", "SQLite", "FastAPI"]

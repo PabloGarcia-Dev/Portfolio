@@ -1,22 +1,22 @@
 ---
 title: LogBoard
 summary: An Android app for keeping score in board and card games
+type: coursework
+team: ["Zachary Mubaied"]
 role: Lead Android developer (CEN 4360 team project)
 stack: ["Android", "Java", "Room", "SQLite"] 
-cover: ./logboard-logo.png
-coverCaption: LogBoard app logo
+cover: ./logboard-cover.png
+coverCaption: Pick a game, choose your players, and start keeping score
 gallery:
-  - src: ./logboard-screens-1.png
-    caption: Games, Players, and Instructions sections
-  - src: ./logboard-screens-2.png
-    caption: Player stat, player game select, and scoring screens
+  - src: ./logboard-players.png
+    caption: The leaderboard, a player's stats, and the rules for each game
 repoUrl: https://github.com/PabloGarcia-Dev/LogBoard
 featured: false
 order: 6
 ---
 
 ## The idea
-Keeping score on paper during game night gets messy, especially when every game counts differently. LogBoard is an Android app for board game fans that tracks players and scores across several games, each with its own scoring rules. It started as a team project for CEN 4360 at UCF, built with my teammate Zachary Mubaied.
+Keeping score on paper during game night gets messy, especially when every game counts differently. LogBoard is an Android app for board game fans that tracks players and scores across several games, each with its own scoring rules. It developed as a team project for CEN 4360 at UCF.
 
 ## What I built
 - A games flow where you pick a game and select players
@@ -34,4 +34,4 @@ The class project is complete, but the response from our user testers convinced 
 
 > "Maan, I would actually love it if you guys published this app. I feel like this is an app that I would genuinely use and follow the development of, not just for a class assignment."
 >
-> — Max, user tester
+> — Max, app tester

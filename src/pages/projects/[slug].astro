@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import { getImage } from "astro:assets";
 import ImageCarousel from "../../components/ImageCarousel";
+import ProjectBadges from "../../components/ProjectBadges.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -48,6 +49,7 @@ const carouselSlides = await Promise.all(
     <a href="/projects" class="back-link">← All projects</a>
 
     <header class="case-study-header">
+      <ProjectBadges project={project} />
       <h1>{title}</h1>
       <p class="summary">{summary}</p>
 
