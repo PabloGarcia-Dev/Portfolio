@@ -8,10 +8,13 @@ interface Slide {
   alt: string;
   caption: string;
   poster?: string;
+  fit?: "cover" | "contain";
 }
 
 interface ImageCarouselProps {
   slides: Slide[];
+  aspectRatio?: string;
+  imageFit?: "cover" | "contain";
 }
 
 const slideVariants = {
@@ -22,7 +25,7 @@ const slideVariants = {
 
 const swipeThreshold = 80;
 
-export default function ImageCarousel({ slides }: ImageCarouselProps) {
+export default function ImageCarousel({ slides, aspectRatio = "16 / 10", imageFit = "cover" }: ImageCarouselProps) {
   const [[currentIndex, direction], setSlideState] = useState([0, 0]);
   const currentSlide = slides[currentIndex];
   const hasMultipleSlides = slides.length > 1;
@@ -44,8 +47,8 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="carousel">
-        <div className="carousel-viewport">
+      <div className={`carousel carousel-${imageFit}`}>
+        <div className="carousel-viewport" style={{ aspectRatio }}>
           {currentSlide.type === "embed" && (
             <motion.div key={currentIndex} className="carousel-image carousel-embed" {...slideMotionProps}>
               <iframe
@@ -78,6 +81,7 @@ export default function ImageCarousel({ slides }: ImageCarouselProps) {
               src={currentSlide.src}
               alt={currentSlide.alt}
               className="carousel-image"
+              data-fit={currentSlide.fit ?? imageFit}
               {...slideMotionProps}
               drag={hasMultipleSlides ? "x" : false}
               dragConstraints={{ left: 0, right: 0 }}

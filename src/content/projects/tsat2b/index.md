@@ -24,7 +24,7 @@ gallery:
     caption: Range-testing the video link across campus
   - src: ./tsat2b-bench-test.jpg
     caption: Bench test, with the Pi Zero camera streaming to the ground station over OpenHD
-featured: false
+featured: true
 order: 5
 ---
 

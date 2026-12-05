@@ -92,7 +92,7 @@ const carouselSlides = await Promise.all(
     </header>
 
     <div class="hero-media" transition:name={`cover-${project.id}`}>
-        <ImageCarousel client:load slides={carouselSlides} />
+        <ImageCarousel client:load slides={carouselSlides} imageFit="contain"/>
     </div>
 
     <div class="case-study-body">

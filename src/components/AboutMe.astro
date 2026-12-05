@@ -1,0 +1,86 @@
+---
+import { getCollection } from "astro:content";
+import AboutSection from "./AboutSection.astro";
+import { getImage } from "astro:assets";
+import ImageCarousel from "./ImageCarousel.tsx";
+import familyFlag from "../assets/about/family/family-venezuela-flag.jpg";
+import familyFlowers from "../assets/about/family/family-flowers.jpg";
+
+const sections = (await getCollection("about")).sort(
+  (first, second) => first.data.order - second.data.order
+);
+
+const familyPhotos = [
+  { src: familyFlag, caption: "My family, celebrating where we come from" },
+  { src: familyFlowers, caption: "Family day out" },
+];
+
+const familySlides = await Promise.all(
+  familyPhotos.map(async (photo) => {
+    const optimizedPhoto = await getImage({ src: photo.src, width: 1000, quality: 80 });
+    return {
+      type: "image" as const,
+      src: optimizedPhoto.src,
+      alt: photo.caption,
+      caption: photo.caption,
+      fit: photo.src.width > photo.src.height ? ("contain" as const) : ("cover" as const),
+    };
+  })
+);
+---
+
+<section id="about" class="about">
+  <div class="about-intro">
+    <div class="about-intro-text">
+      <h2>About me</h2>
+      <p>I'm Pablo, a computer science student at UCF who likes building things people actually use, whether that's a website for a local bakery, a dashboard on my living room wall, or software for a satellite.</p>
+      <p>I was born in Venezuela and moved to the U.S. with my family over 12 years ago. They're the reason I'm here, and they're still a huge part of everything I do. I grew up in Jacksonville, speak both English and Spanish, and I'm happiest when a project pushes me out of my comfort zone.</p>
+    </div>
+    <ImageCarousel client:visible slides={familySlides} aspectRatio="4 / 5"/>
+  </div>
+
+  <div class="about-sections">
+    {sections.map((section, index) => (
+      <AboutSection section={section} reversed={index % 2 === 1} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .about {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    scroll-margin-top: 2rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    margin-bottom: 6rem;
+  }
+
+  .about-intro-text p {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .about-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+  }
+</style>
