@@ -4,6 +4,7 @@ import MobileMenu from "./MobileMenu.tsx";
 
 const navigationLinks = [
   { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
   { href: "/projects", label: "Projects" },
   { href: "/resume", label: "Resume" },
 ];
@@ -46,7 +47,15 @@ const navigationLinks = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: relative;
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  header.header-hidden {
+    transform: translateY(calc(-100% - 2rem));
   }
 
   header > a{
@@ -91,4 +100,47 @@ const navigationLinks = [
       gap: 0.75rem;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    header {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  const scrollThreshold = 8;
+  const alwaysShowAbove = 100;
+  let lastScrollY = window.scrollY;
+  let isUpdateQueued = false;
+
+  function updateHeader() {
+    isUpdateQueued = false;
+    const header = document.querySelector("header");
+    if (!header) return;
+
+    const currentScrollY = window.scrollY;
+    const scrollDistance = currentScrollY - lastScrollY;
+    const menuIsOpen = header.querySelector('[aria-expanded="true"]');
+
+    if (Math.abs(scrollDistance) < scrollThreshold) return;
+
+    if (currentScrollY < alwaysShowAbove || menuIsOpen || scrollDistance < 0) {
+      header.classList.remove("header-hidden");
+    } else {
+      header.classList.add("header-hidden");
+    }
+
+    lastScrollY = currentScrollY;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (isUpdateQueued) return;
+      isUpdateQueued = true;
+      requestAnimationFrame(updateHeader);
+    },
+    { passive: true }
+  );
+</script>

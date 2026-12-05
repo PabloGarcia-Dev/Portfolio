@@ -1,0 +1,91 @@
+---
+import Reveal from "./Reveal.tsx";
+
+const services = [
+  {
+    title: "Business websites",
+    description: "A fast, good-looking site that tells people who you are and how to reach you.",
+  },
+  {
+    title: "Online stores",
+    description: "Product pages, secure checkout with Stripe, and delivery options.",
+  },
+  {
+    title: "Custom tools",
+    description: "Inventory, sales tracking, or anything your business still runs on spreadsheets.",
+  },
+  {
+    title: "Ongoing support",
+    description: "Updates, fixes, and someone to call when something breaks, even at 12:30 AM.",
+  },
+];
+---
+
+<section class="services">
+  <h2>What I can build for you</h2>
+  <p class="intro">From a first website to the tools that run your business behind the scenes.</p>
+
+  <div class="service-grid">
+    {services.map((service, index) => (
+      <Reveal client:visible delay={index * 0.1}>
+        <article class="service-card">
+          <span class="service-number">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </article>
+      </Reveal>
+    ))}
+  </div>
+</section>
+
+<style>
+  .services {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  .intro {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+    margin: 0.5rem 0 2.5rem;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    height: 100%;
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+  }
+
+  .service-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-surface);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin: 0.5rem 0;
+  }
+
+  .service-card p {
+    color: var(--color-text-muted);
+  }
+</style>

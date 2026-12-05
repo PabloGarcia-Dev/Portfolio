@@ -27,7 +27,11 @@ export default function ThemeToggle() {
     return;
   }
 
-  document.startViewTransition(applyNextTheme);
+  document.documentElement.dataset.themeTransition = "";
+  const transition = document.startViewTransition(applyNextTheme);
+  transition.finished.finally(() => {
+    delete document.documentElement.dataset.themeTransition;
+  });
 }
 
   return (

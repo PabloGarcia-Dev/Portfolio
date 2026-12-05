@@ -41,6 +41,10 @@
   animation-duration: 0.4s;
 }
 
+html[data-theme-transition] * {
+  view-transition-name: none !important;
+}
+
 body{
   background: var(--color-background);
   color: var(--color-text);

@@ -34,10 +34,72 @@ const { title } = Astro.props;
     </script>
   </head>
   <body>
-    <Header />
+    <Header transition:persist />
     <main>
       <slot />
     </main>
     <Footer />
+
+    <script>
+      const minimumDuration = 800;
+      const maximumDuration = 1400;
+      const millisecondsPerPixel = 0.7;
+
+      const accelerationShare = 0.5;
+      const slowdownPower = 2;
+      const peakFactor = 1 / (1 - accelerationShare + (slowdownPower * accelerationShare) / 2);
+
+      function easeSlowFinish(progress: number) {
+        if (progress < accelerationShare) {
+          const speedUp = (slowdownPower * peakFactor) / (2 * accelerationShare);
+          return speedUp * progress * progress;
+        }
+
+        const remaining = 1 - progress;
+        const slowDown = peakFactor / (1 - accelerationShare) ** (slowdownPower - 1);
+        return 1 - slowDown * remaining ** slowdownPower;
+      }
+
+      function smoothScrollTo(targetElement: HTMLElement) {
+        const scrollMargin = parseFloat(getComputedStyle(targetElement).scrollMarginTop) || 0;
+        const startPosition = window.scrollY;
+        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - scrollMargin;
+        const distance = targetPosition - startPosition;
+        const duration = Math.min(
+          maximumDuration,
+          Math.max(minimumDuration, Math.abs(distance) * millisecondsPerPixel)
+        );
+        const startTime = performance.now();
+
+        function step(currentTime: number) {
+          const progress = Math.min((currentTime - startTime) / duration, 1);
+          window.scrollTo(0, startPosition + distance * easeSlowFinish(progress));
+          if (progress < 1) requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      document.addEventListener(
+        "click",
+        (event) => {
+          const link = (event.target as HTMLElement).closest("a");
+          if (!link) return;
+
+          const url = new URL(link.href, window.location.href);
+          if (url.pathname !== window.location.pathname || !url.hash) return;
+
+          const targetElement = document.querySelector<HTMLElement>(url.hash);
+          if (!targetElement) return;
+
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+          event.preventDefault();
+          history.pushState(null, "", url.hash);
+          smoothScrollTo(targetElement);
+        },
+        true
+      );
+    </script>
   </body>
 </html>
