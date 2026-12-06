@@ -3,7 +3,7 @@ title: Personal Dashboard
 summary: A living room kiosk that shows weather, campus shuttles, and whether the laundry is done
 type: personal
 role: Hardware and full-stack development (V1 with my roommate, V2 solo)
-stack: ["React", "Vite", "Tailwind", "Express", "Socket.io", "Raspberry Pi 5", "ESP32", "PM2"]
+stack: ["React", "Vite", "Tailwind", "Express", "Socket.io", "Raspberry Pi", "ESP32", "PM2"]
 cover: ./personal-dashboard.png
 coverCaption: Clock, UCF shuttle times, laundry status, and a 7-day forecast at a glance
 gallery:

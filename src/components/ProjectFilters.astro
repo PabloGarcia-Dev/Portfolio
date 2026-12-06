@@ -1,0 +1,190 @@
+---
+import { getCollection } from "astro:content";
+import { skillGroups } from "../data/skills";
+
+const projects = await getCollection("projects");
+const usedSkills = new Set(
+  projects.flatMap((project) => project.data.stack.map((skill) => skill.toLowerCase()))
+);
+
+const visibleGroups = skillGroups
+  .map((group) => ({
+    ...group,
+    skills: group.skills.filter((skill) => usedSkills.has(skill.toLowerCase())),
+  }))
+  .filter((group) => group.skills.length > 0);
+---
+<details class="filter-panel">
+    <summary class="filter-toggle">
+    Filter by skill <span class="filter-status" data-filter-status></span>
+    </summary>
+
+    <div class="project-filters">
+    <button class="filter-pill" data-skill-filter="all" aria-pressed="true">All projects</button>
+
+    {visibleGroups.map((group) => (
+        <div class="filter-group">
+        <span class="filter-label">{group.label}</span>
+        <div class="filter-pills">
+            {group.skills.map((skill) => (
+            <button class="filter-pill" data-skill-filter={skill.toLowerCase()} aria-pressed="false">
+                {skill}
+            </button>
+            ))}
+        </div>
+        </div>
+    ))}
+    </div>
+</details>
+
+<script>
+  function setupProjectFilters() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-skill-filter]");
+    const gridItems = document.querySelectorAll<HTMLElement>(".grid-item");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const isAlreadyActive = button.getAttribute("aria-pressed") === "true";
+        const allButton = document.querySelector<HTMLButtonElement>('[data-skill-filter="all"]');
+        const activeButton = isAlreadyActive && allButton ? allButton : button;
+        const selectedSkill = activeButton.dataset.skillFilter ?? "all";
+
+        function applyFilter() {
+          filterButtons.forEach((otherButton) => {
+            otherButton.setAttribute("aria-pressed", String(otherButton === activeButton));
+          });
+
+          gridItems.forEach((item) => {
+            const itemSkills = (item.dataset.skills ?? "").split("|");
+            item.hidden = selectedSkill !== "all" && !itemSkills.includes(selectedSkill);
+          });
+
+          const filterStatus = document.querySelector<HTMLElement>("[data-filter-status]");
+          if (filterStatus) {
+            filterStatus.textContent = activeButton.dataset.skillFilter === "all" ? "" : `· ${activeButton.textContent?.trim()}`;
+          }
+        }
+
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!document.startViewTransition || prefersReducedMotion) {
+          applyFilter();
+        } else {
+          document.startViewTransition(applyFilter);
+        }
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", setupProjectFilters);
+</script>
+
+<style>
+  .project-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .filter-group {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .filter-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter-pill {
+    align-self: flex-start;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--color-accent);
+  }
+
+  .filter-pill[aria-pressed="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-background);
+  }
+
+  .filter-panel {
+    margin-bottom: 2.5rem;
+    interpolate-size: allow-keywords;
+    }
+
+    .filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    }
+
+    .filter-toggle::-webkit-details-marker {
+    display: none;
+    }
+
+    .filter-toggle::after {
+    content: "▾";
+    transition: transform 0.25s ease;
+    }
+
+    .filter-panel[open] .filter-toggle::after {
+    transform: rotate(180deg);
+    }
+
+    .filter-toggle:hover {
+    border-color: var(--color-accent);
+    }
+
+    .filter-status {
+    font-weight: 600;
+    }
+
+    .filter-panel::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+    }
+
+    .filter-panel[open]::details-content {
+    block-size: auto;
+    }
+
+    .project-filters {
+    padding-top: 1.25rem;
+    }
+
+  @media (max-width: 640px) {
+    .filter-group {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

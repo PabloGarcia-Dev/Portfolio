@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import ProjectGrid from "../../components/ProjectGrid.astro";
+import ProjectFilters from "../../components/ProjectFilters.astro";
 
 const allProjects = (await getCollection("projects")).sort(
   (first, second) => first.data.order - second.data.order
@@ -15,6 +16,7 @@ const allProjects = (await getCollection("projects")).sort(
       Websites for real businesses, plus the apps and experiments I build along the way.
     </p>
 
+    <ProjectFilters />
     <ProjectGrid projects={allProjects} />
   </section>
 </Layout>

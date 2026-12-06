@@ -5,6 +5,7 @@ import { getImage } from "astro:assets";
 import ImageCarousel from "./ImageCarousel.tsx";
 import familyFlag from "../assets/about/family/family-venezuela-flag.jpg";
 import familyFlowers from "../assets/about/family/family-flowers.jpg";
+import familyNewYears from "../assets/about/family/family-new-years.jpg";
 
 const sections = (await getCollection("about")).sort(
   (first, second) => first.data.order - second.data.order
@@ -12,7 +13,8 @@ const sections = (await getCollection("about")).sort(
 
 const familyPhotos = [
   { src: familyFlag, caption: "My family, celebrating where we come from" },
-  { src: familyFlowers, caption: "Family day out" },
+  { src: familyFlowers, caption: "Mother's day at church" },
+  { src: familyNewYears, caption: "Us celebrating new years" },
 ];
 
 const familySlides = await Promise.all(
@@ -33,8 +35,8 @@ const familySlides = await Promise.all(
   <div class="about-intro">
     <div class="about-intro-text">
       <h2>About me</h2>
-      <p>I'm Pablo, a computer science student at UCF who likes building things people actually use, whether that's a website for a local bakery, a dashboard on my living room wall, or software for a satellite.</p>
-      <p>I was born in Venezuela and moved to the U.S. with my family over 12 years ago. They're the reason I'm here, and they're still a huge part of everything I do. I grew up in Jacksonville, speak both English and Spanish, and I'm happiest when a project pushes me out of my comfort zone.</p>
+      <p>I'm Pablo, a computer science student at UCF. What I enjoy most is figuring out what someone actually needs, then building it and testing it with real people. I love the moment an idea turns into something real, whether that's a bakery taking its first online order or a satellite sending its first video back to the ground.</p>
+      <p>I was born in Venezuela and moved to the U.S. with my family over 12 years ago. They're the reason I'm here, and they'll always be a huge part of who I am and everything I do. I grew up in Jacksonville, speak both English and Spanish fluently, and I'm happiest when a project pushes me out of my comfort zone and I get  to learn something new.</p>
     </div>
     <ImageCarousel client:visible slides={familySlides} aspectRatio="4 / 5"/>
   </div>

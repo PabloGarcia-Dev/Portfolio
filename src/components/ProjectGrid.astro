@@ -13,9 +13,15 @@ const { projects, minCardWidth = "320px" } = Astro.props;
 
 <div class="project-grid" style={`--min-card-width: ${minCardWidth}`}>
   {projects.map((project, index) => (
-    <Reveal client:visible delay={index * 0.1}>
-      <ProjectCard project={project} />
-    </Reveal>
+    <div
+      class="grid-item"
+      data-skills={project.data.stack.map((skill) => skill.toLowerCase()).join("|")}
+      style={`view-transition-name: project-${project.id}`}
+    >
+      <Reveal client:visible delay={index * 0.1}>
+        <ProjectCard project={project} />
+      </Reveal>
+    </div>
   ))}
 </div>
 
@@ -25,4 +31,8 @@ const { projects, minCardWidth = "320px" } = Astro.props;
     grid-template-columns: repeat(auto-fill, minmax(min(var(--min-card-width), 100%), 1fr));
     gap: 2rem;
   }
+
+  .grid-item[hidden] {
+  display: none;
+}
 </style>

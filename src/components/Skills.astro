@@ -1,0 +1,82 @@
+---
+import Reveal from "./Reveal.tsx";
+import { skillGroups } from "../data/skills";
+---
+
+<section class="skills">
+  <h2>Tools I work with</h2>
+
+  <div class="skill-groups">
+    {skillGroups.map((group, index) => (
+      <Reveal client:visible delay={index * 0.08}>
+        <div class="skill-group">
+          <h3>{group.label}</h3>
+          <ul>
+            {group.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+        </div>
+      </Reveal>
+    ))}
+  </div>
+</section>
+
+<style>
+  .skills {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .skill-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .skill-group {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h3 {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  li {
+    font-size: 0.9rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    transition: transform 0.2s ease;
+  }
+
+  li:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    .skill-group {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+</style>
