@@ -2,7 +2,12 @@
 title: F.A.T.E.
 summary: A pantry tracker that scans barcodes, flags food before it expires, and suggests recipes to use it up
 type: hackathon
-team: ["Samuel Olarte", "Xavian Martin", "CeasarMusk"]
+team:
+  - name: Samuel Olarte
+    url: https://www.linkedin.com/in/olartesamuel/
+  - name: Xavian Martin
+    url: https://www.linkedin.com/in/xavian-martin/
+  - Ceasar
 role: Frontend and deployment (4-person hackathon team)
 stack: ["JavaScript", "Open Food Facts API", "Gemini API", "ZXing", "Netlify", "HTML", "CSS"]
 cover: ./fate-home.png
@@ -11,6 +16,7 @@ gallery:
   - embed: https://player.vimeo.com/video/1209162914?h=1de66d88de
     caption: Demo video from the Bloom Knights Hackathon
 liveUrl: https://thefateapp.netlify.app
+repoUrl: https://github.com/PabloGarcia-Dev/F.A.T.E.
 featured: false
 order: 8
 ---
@@ -24,8 +30,7 @@ A lot of household food waste happens for a simple reason: items get pushed to t
 - A pantry that sorts itself by urgency, with color-coded warnings (crimson, orange, and gold) for what needs to be eaten first
 - Recipe suggestions powered by Google's Gemini API, based on the items closest to expiring
 - No backend at all: pantry data is saved in the browser, so the app is fast and free to host
-
-**My part of the project.** I was responsible for the interface (the layout, the floating camera button, and the color-coded pantry cards) and deploying the app to Netlify.
+- I was responsible for the interface (the layout, the floating camera button, and the color-coded pantry cards) and deploying the app to Netlify.
 
 ## Challenges
 **Our first hackathon, and a race against the clock.** It was the whole team's first hackathon, so we planned carefully: build the simplest version that worked, then add features only if time allowed. That plan paid off. We finished the core app with a couple of hours to spare and decided to go for recipe suggestions. Cramming in the Gemini integration took right up to the wire, and we submitted just before the deadline, with the feature working.

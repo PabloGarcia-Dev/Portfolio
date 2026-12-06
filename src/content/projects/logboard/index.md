@@ -3,7 +3,7 @@ title: LogBoard
 summary: An Android app for keeping score in board and card games
 type: university
 team: ["Zachary Mubaied"]
-role: Lead Android developer (CEN 4360 team project)
+role: Lead Android developer
 stack: ["Android", "Java", "Room", "SQLite"] 
 cover: ./logboard-cover.png
 coverCaption: Pick a game, choose your players, and start keeping score

@@ -1,6 +1,7 @@
 ---
 title: Personal Dashboard
 summary: A living room kiosk that shows weather, campus shuttles, and whether the laundry is done
+team: ["Alexander Grigalashvili (V1)"]
 type: personal
 role: Hardware and full-stack development (V1 with my roommate, V2 solo)
 stack: ["React", "Vite", "Tailwind", "Express", "Socket.io", "Raspberry Pi", "ESP32", "PM2"]
@@ -25,9 +26,8 @@ My roommate and I wanted one screen in the living room that answered the questio
 
 ## What I built
 - A Raspberry Pi 5 running the dashboard full-screen in kiosk-mode Chromium, kept alive with PM2
-- Weather from Open-Meteo, with day and night themes
-- UCF shuttle tracking through a small proxy server to get around CORS restrictions
-- A Magic: The Gathering life counter for game nights
+- Weather from Open-Meteo and UCF shuttle tracking through a small proxy server to get around CORS restrictions
+- **V1:**  Day and night themes that chnage at sunset and a Magic: The Gathering life counter for game nights
 - **V2:** a rebuilt React, Vite, and Tailwind frontend with real-time updates over Socket.io from an Express backend
 - **V2:** a washer/dryer status widget powered by an ESP32 vibration sensor on the machines
 
@@ -37,4 +37,4 @@ My roommate and I wanted one screen in the living room that answered the questio
 **Rebuilding it solo.** For V2, I wanted hands-on experience with the tools real teams use, so I rebuilt the dashboard with React, Vite, Tailwind, and an Express backend, running 24/7 under PM2 on the Pi. The hardest part was the learning curve: my HTML, CSS, and JavaScript skills carried over, but I kept reaching for things I already knew only to find that React and Tailwind handle them differently. Working through that gave me a much stronger grasp of component-based frontends, and the new version updates in real time instead of on a refresh timer.
 
 ## Result
-The dashboard has run around the clock in our living room since it was first deployed, and I finished V2, including the laundry sensor, in November 2026. It's changed how we use the space: with live shuttle times on the wall, the living room has become our shuttle waiting area, so we're not standing outside in the Orlando heat.
+V1 of the dashboard was deployed our living room in April of 2026, and I finished V2, including the laundry sensor, in November 2026, which has then been running around the clock. It's changed how we use the space: with live shuttle times on the wall, the living room has become our shuttle waiting area, so we're not standing outside in the Orlando heat.

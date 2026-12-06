@@ -12,6 +12,7 @@ const { type, status } = Astro.props.project.data;
 <div class="badges">
   <span class="badge" data-type={type}>{projectTypeLabels[type]}</span>
   {status === "in-progress" && <span class="badge badge-progress">In progress</span>}
+  {status === "ongoing-support" && <span class="badge badge-support">Ongoing support</span>}
 </div>
 
 <style>
@@ -37,7 +38,12 @@ const { type, status } = Astro.props.project.data;
   .badge[data-type="club"]       { background: #a8d5ee; }
 
   .badge-progress {
-    background: #424040;
+    background: #f19c46;
+    color: #fef8f9;
+  }
+
+  .badge-support {
+    background: #4952d1;
     color: #fef8f9;
   }
 </style>

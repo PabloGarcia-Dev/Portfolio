@@ -66,8 +66,19 @@ const carouselSlides = await Promise.all(
         </div>
         {team && (
           <div>
-            <dt>Team members</dt>
-            <dd>{team.join(", ")}</dd>
+            <dt>Team</dt>
+            <dd class="team-list">
+              {team.map((teammate) => {
+                const teammateName = typeof teammate === "string" ? teammate : teammate.name;
+                const teammateUrl = typeof teammate === "string" ? undefined : teammate.url;
+
+                return teammateUrl ? (
+                  <a href={teammateUrl} target="_blank" rel="noopener">{teammateName}</a>
+                ) : (
+                  <span>{teammateName}</span>
+                );
+              })}
+            </dd>
           </div>
         )}
       </dl>
@@ -224,5 +235,22 @@ const carouselSlides = await Promise.all(
   }
   .page-badges {
     margin-bottom: 1rem;
+  }
+
+  .team-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .team-list a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .team-list a:hover {
+    text-decoration-color: var(--color-accent);
   }
 </style>
