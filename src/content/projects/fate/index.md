@@ -18,7 +18,7 @@ gallery:
 liveUrl: https://thefateapp.netlify.app
 repoUrl: https://github.com/PabloGarcia-Dev/F.A.T.E.
 featured: false
-order: 8
+order: 9
 ---
 
 ## The idea

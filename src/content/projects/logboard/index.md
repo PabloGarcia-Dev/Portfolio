@@ -14,7 +14,7 @@ gallery:
     caption: Demo video for LogBoard
 repoUrl: https://github.com/PabloGarcia-Dev/LogBoard
 featured: false
-order: 6
+order: 7
 ---
 
 ## The idea

@@ -10,7 +10,7 @@ team:
   - name: Laeh Pimentel
     url: https://www.linkedin.com/in/laeh-pimentel/
 role: Hardware and device software
-stack: ["React", "Raspberry Pi 5", "Python", "GPIO", "GPS", "Pillow", "SQLite", "FastAPI"]
+stack: ["React", "Raspberry Pi 5", "Python", "GPIO", "GPS", "Pillow", "SQLite", "FastAPI", "Linux"]
 cover: ./trailbuddy-cover.png
 coverCaption: The main menu on TrailBuddy's 128×64 OLED screen
 gallery:
@@ -24,7 +24,7 @@ gallery:
     caption: Team Hackattack at Knight Hacks IX
 repoUrl: https://github.com/olsars/trailbuddy
 featured: false
-order: 7
+order: 8
 ---
 
 ## The idea

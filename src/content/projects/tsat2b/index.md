@@ -4,7 +4,7 @@ summary: A tethered balloon satellite that streamed live video and telemetry to 
 type: club
 role: Live video lead (Knight Satellite Club)
 stack: ["OpenHD", "Raspberry Pi", "Linux", "Wi-Fi"]
-cover: ./tsat2b-cover.jpg
+cover: ./cover.jpg
 coverCaption: TSat-2B, a.k.a. "Bubbles", a 3D-printed 1.5U satellite
 gallery:
   - video: /videos/tsat2b/tsat2b-flight.mp4
@@ -15,8 +15,6 @@ gallery:
   - video: /videos/tsat2b/tsat2b-launch-day.mp4
     poster: ./tsat2b-launch-day-poster.jpg
     caption: The live feed coming into the ground station during launch
-  - src: ./tsat2b-front-full.jpg
-    caption: Full view of TSat-2B
   - src: ./tsat2b-names.jpg
     caption: Every team member's name printed on the frame
   - video: /videos/tsat2b/tsat2b-range-test.mp4
